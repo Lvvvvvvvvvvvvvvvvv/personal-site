@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter - Magic Shrimp | AI 产品周刊</title>
+    <meta name="description" content="订阅 Magic Shrimp 的 AI 产品周刊，每周获取最新 AI 产品设计洞察。">
+    <meta name="keywords" content="AI产品经理, Magic Shrimp, 智能无人机, AI机器人, 大模型, 开源项目, Prompt Engineering">
+    <meta name="author" content="Magic Shrimp">
+    <meta property="og:title" content="Newsletter - Magic Shrimp | AI 产品周刊">
+    <meta property="og:description" content="订阅 Magic Shrimp 的 AI 产品周刊，每周获取最新 AI 产品设计洞察。">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Newsletter - Magic Shrimp | AI 产品周刊">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000;
+            --white: #fff;
+            --gray-300: #d2d2d7;
+            --gray-400: #86868b;
+            --gray-500: #6e6e73;
+            --gray-600: #424245;
+            --glass-light: rgba(255, 255, 255, 0.1);
+            --glass-medium: rgba(255, 255, 255, 0.15);
+            --glass-dark: rgba(255, 255, 255, 0.08);
+            --transition: all 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+            --transition-fast: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%);
+            color: var(--white);
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(100, 200, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(150, 100, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--glass-dark);
+            backdrop-filter: saturate(180%) blur(30px);
+            -webkit-backdrop-filter: saturate(180%) blur(30px);
+            border-bottom: 1px solid var(--glass-light);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 22px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-logo {
+            font-size: 21px;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #d2d2d7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-back {
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition-fast);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-light);
+            background: var(--glass-dark);
+        }
+
+        .nav-back:hover {
+            color: #64c8ff;
+            border-color: rgba(100, 200, 255, 0.5);
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            padding-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 22px;
+        }
+
+        .hero-icon {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 8vw, 64px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #64c8ff 50%, #9664ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 3vw, 24px);
+            color: var(--gray-400);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Subscribe Form */
+        .subscribe-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .subscribe-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 16px 24px;
+            background: var(--glass-medium);
+            border: 1px solid var(--glass-light);
+            border-radius: 30px;
+            font-size: 16px;
+            color: var(--white);
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .subscribe-form input::placeholder {
+            color: var(--gray-400);
+        }
+
+        .subscribe-form input:focus {
+            border-color: #64c8ff;
+            box-shadow: 0 0 0 3px rgba(100, 200, 255, 0.2);
+        }
+
+        .subscribe-form button {
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #64c8ff 0%, #9664ff 100%);
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .subscribe-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(100, 200, 255, 0.3);
+        }
+
+        .subscribe-note {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-top: 16px;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.2) 0%, rgba(150, 100, 255, 0.2) 100%);
+            border: 1px solid rgba(100, 200, 255, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 20px auto 0;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .success-message h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #64c8ff;
+        }
+
+        .success-message p {
+            color: var(--gray-300);
+            font-size: 14px;
+        }
+
+        /* Section */
+        section {
+            padding: 80px 22px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #fff 0%, #64c8ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* What You Get */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .benefit-card {
+            background: var(--glass-medium);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-light);
+            border-radius: 20px;
+            padding: 30px;
+            transition: var(--transition-fast);
+        }
+
+        .benefit-card:hover {
+            background: var(--glass-light);
+            border-color: rgba(100, 200, 255, 0.5);
+            transform: translateY(-6px);
+        }
+
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .benefit-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .benefit-desc {
+            font-size: 15px;
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+
+        /* Archive Section */
+        .archive-section {
+            background: var(--glass-dark);
+            border: 1px solid var(--glass-light);
+            border-radius: 24px;
+            padding: 50px;
+            margin-top: 60px;
+        }
+
+        .archive-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .archive-item {
+            background: var(--glass-medium);
+            border: 1px solid var(--glass-light);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .archive-item:hover {
+            background: var(--glass-light);
+            border-color: rgba(100, 200, 255, 0.5);
+            transform: translateX(8px);
+        }
+
+        .archive-date {
+            min-width: 80px;
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(135deg, #64c8ff 0%, #9664ff 100%);
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .archive-date .month {
+            font-size: 14px;
+            display: block;
+        }
+
+        .archive-date .day {
+            font-size: 20px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .archive-content h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .archive-content p {
+            font-size: 14px;
+            color: var(--gray-400);
+            line-height: 1.5;
+        }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            background: var(--glass-medium);
+            border: 1px solid var(--glass-light);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+
+        .stat-item:hover {
+            background: var(--glass-light);
+            border-color: rgba(100, 200, 255, 0.5);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #64c8ff 0%, #9664ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray-400);
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--glass-dark);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-light);
+            padding: 40px 22px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin-top: 40px;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--gray-400);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 22px;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+            }
+
+            .subscribe-form input,
+            .subscribe-form button {
+                width: 100%;
+            }
+
+            .archive-section {
+                padding: 30px;
+            }
+
+            .archive-item {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .archive-date {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                min-width: auto;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+    <style>
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, #64c8ff, #9664ff);
+            z-index: 9999; transition: width 0.1s linear;
+            box-shadow: 0 0 8px rgba(100,200,255,0.6);
+        }
+    </style>
+    <style>
+        .page-loader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2f 100%);
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+        .page-loader.hidden { opacity: 0; pointer-events: none; }
+        .loader-spinner {
+            width: 40px; height: 40px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: #64c8ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+<style>
+        :root { --apple-blue: #0071e3; --apple-blue-hover: #0077ED; --nav-height: 56px; --card-radius: 20px; --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; --ease-out: cubic-bezier(0, 0, 0.2, 1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-main); background: #000; color: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+        .global-nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height); z-index: 9999; background: rgba(0,0,0,0.8); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-inner { max-width: 1024px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; }
+        .nav-logo { font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.9); text-decoration: none; }
+        .nav-logo:hover { opacity: 0.7; }
+        .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+        .nav-links li a { display: block; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.72); text-decoration: none; border-radius: 8px; transition: all 0.2s; }
+        .nav-links li a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        .nav-links li a.active { color: #fff; background: rgba(255,255,255,0.1); }
+        
+        .page-hero { padding: 130px 24px 60px; text-align: center; max-width: 700px; margin: 0 auto; }
+        .page-hero h1 { font-size: clamp(36px, 7vw, 52px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; }
+        .page-hero p { font-size: 17px; color: rgba(255,255,255,0.5); }
+        
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 0 24px 80px; max-width: 1200px; margin: 0 auto; }
+        
+        .project-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--card-radius); padding: 28px; text-decoration: none; color: #fff; display: block; transition: all 0.3s; position: relative; overflow: hidden; }
+        .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); opacity: 0; transition: opacity 0.3s; }
+        .project-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+        .project-card:hover::before { opacity: 1; }
+        
+        .card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+        .card-icon { font-size: 36px; }
+        .card-badge { font-size: 11px; padding: 4px 10px; border-radius: 980px; background: rgba(0,113,227,0.15); color: var(--apple-blue); border: 1px solid rgba(0,113,227,0.25); }
+        .card-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+        .card-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 16px; }
+        .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+        .card-tag { font-size: 11px; padding: 3px 10px; border-radius: 980px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
+        .card-stats { display: flex; gap: 16px; font-size: 12px; color: rgba(255,255,255,0.4); }
+        .card-stats span { display: flex; align-items: center; gap: 4px; }
+        .card-btn { display: inline-block; padding: 10px 20px; background: var(--apple-blue); color: #fff; border-radius: 980px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .card-btn:hover { background: var(--apple-blue-hover); transform: scale(1.03); }
+        .card-btn-secondary { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+        .card-btn-secondary:hover { background: rgba(255,255,255,0.14); }
+        
+        footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 28px 24px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 14px; }
+        .footer-links a { color: rgba(255,255,255,0.45); font-size: 12px; text-decoration: none; }
+        .footer-links a:hover { color: rgba(255,255,255,0.8); }
+        .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+        
+        .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.8); font-size: 18px; cursor: pointer; opacity: 0; transition: all 0.3s; z-index: 100; }
+        .back-to-top.show { opacity: 1; }
+        .back-to-top:hover { background: rgba(255,255,255,0.2); }
+        
+        @media (max-width: 768px) { .nav-links li a { padding: 8px 7px; font-size: 12px; } .card-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="page-loader" id="pageLoader"><div class="loader-spinner"></div></div>
+
+    <div id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="global-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">Magic Shrimp</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="opensource.html" class="active">OpenSource</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="mailto:1793564569@qq.com">✉️</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-icon">📧</div>
+            <h1 class="hero-title">Newsletter</h1>
+            <p class="hero-subtitle">深度思考、实战经验、行业洞察。每周一期，助你成为更好的 AI 产品经理。</p>
+            
+            <!-- Subscribe Form -->
+            <form class="subscribe-form" id="subscribeForm">
+                <input type="email" placeholder="输入你的邮箱地址" required>
+                <button type="submit">订阅</button>
+            </form>
+            <p class="subscribe-note">🔒 你的邮箱会被安全保存，随时可以取消订阅</p>
+            
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <div class="icon">🎉</div>
+                <h4>订阅成功！</h4>
+                <p>感谢你的订阅！第一期内容会在本周发送到你邮箱</p>
+            </div>
+        </section>
+
+        <!-- Next Issue Preview -->
+        <section>
+            <div style="background:linear-gradient(135deg,rgba(100,200,255,0.1),rgba(150,100,255,0.1));border:1px solid rgba(100,200,255,0.3);border-radius:20px;padding:28px;">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <span style="font-size:24px;">📬</span>
+                    <div>
+                        <div style="font-size:12px;color:#64c8ff;font-weight:600;text-transform:uppercase;letter-spacing:1px;">下期预告 · Vol.#24</div>
+                        <div style="font-size:18px;font-weight:600;margin-top:4px;">具身智能时代的产品设计：当 AI 走进物理世界</div>
+                    </div>
+                </div>
+                <p style="color:#86868b;font-size:14px;line-height:1.7;margin-bottom:16px;">从 ChatGPT 到无人机、机器人，AI 正在突破屏幕边界。本期将深度探讨具身智能产品的设计挑战：如何设计物理世界中的 AI 交互？安全边界在哪里？用户信任如何建立？</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <span style="padding:4px 12px;border-radius:20px;font-size:12px;background:rgba(100,200,255,0.15);color:#64c8ff;border:1px solid rgba(100,200,255,0.3);">具身智能</span>
+                    <span style="padding:4px 12px;border-radius:20px;font-size:12px;background:rgba(150,100,255,0.15);color:#9664ff;border:1px solid rgba(150,100,255,0.3);">产品设计</span>
+                    <span style="padding:4px 12px;border-radius:20px;font-size:12px;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);">无人机</span>
+                    <span style="padding:4px 12px;border-radius:20px;font-size:12px;background:rgba(245,158,11,0.15);color:#f59e0b;border:1px solid rgba(245,158,11,0.3);">机器人</span>
+                </div>
+                <div style="margin-top:16px;font-size:13px;color:#86868b;">📅 预计发布：2026-03-31 · 预计阅读时间：12 min</div>
+            </div>
+        </section>
+
+        <!-- What You Get -->
+        <section>
+            <h2 class="section-title">你会获得什么</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧠</div>
+                    <h3 class="benefit-title">深度思考</h3>
+                    <p class="benefit-desc">每周一篇深度文章，探讨 AI 产品设计的方法论、最佳实践和行业洞察</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚀</div>
+                    <h3 class="benefit-title">实战经验</h3>
+                    <p class="benefit-desc">来自一线的产品经验分享，包括真实案例分析、项目复盘和踩坑记录</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔮</div>
+                    <h3 class="benefit-title">趋势解读</h3>
+                    <p class="benefit-desc">第一时间解读 AI 行业最新动态和技术趋势，把握先机</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎁</div>
+                    <h3 class="benefit-title">独家资源</h3>
+                    <p class="benefit-desc">订阅用户专享的模板、工具和资源推荐，不公开分享的内容</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <h3 class="benefit-title">灵感启发</h3>
+                    <p class="benefit-desc">新的产品创意、设计思路和技术方案，启发你的下一个突破</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">👥</div>
+                    <h3 class="benefit-title">社群连接</h3>
+                    <p class="benefit-desc">加入高质量的 AI 产品经理社群，与同行交流学习</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-number">52+</div>
+                    <div class="stat-label">订阅用户</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">期数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">打开率</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">用户评分</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media Section -->
+        <section style="padding:60px 0;">
+            <h2 class="section-title">更多内容平台</h2>
+            <p style="text-align:center;color:#86868b;font-size:16px;margin-bottom:32px;">除了 Newsletter，我还在这些平台分享内容</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:800px;margin:0 auto;">
+                <a href="https://www.douyin.com/user/MS4wLjABAAAA67638492100" target="_blank" style="display:block;padding:32px;background:linear-gradient(135deg,rgba(254,44,85,0.15),rgba(254,44,85,0.05));border:1px solid rgba(254,44,85,0.2);border-radius:20px;text-decoration:none;color:#fff;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='rgba(254,44,85,0.4)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(254,44,85,0.2)'">
+                    <div style="font-size:40px;margin-bottom:16px;">🎵</div>
+                    <div style="font-size:18px;font-weight:600;margin-bottom:8px;">抖音 · 52Hz的旅客</div>
+                    <div style="font-size:14px;color:#86868b;line-height:1.6;margin-bottom:16px;">AI 产品设计实战<br>效率工具推荐<br>行业趋势洞察</div>
+                    <div style="font-size:13px;color:#fe2c55;">3000+ 粉丝 · 50+ 视频</div>
+                </a>
+                <a href="https://www.xiaohongshu.com/user/profile/247315919" target="_blank" style="display:block;padding:32px;background:linear-gradient(135deg,rgba(255,45,85,0.15),rgba(255,45,85,0.05));border:1px solid rgba(255,45,85,0.2);border-radius:20px;text-decoration:none;color:#fff;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='rgba(255,45,85,0.4)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(255,45,85,0.2)'">
+                    <div style="font-size:40px;margin-bottom:16px;">📕</div>
+                    <div style="font-size:18px;font-weight:600;margin-bottom:8px;">小红书 · 海绵成成</div>
+                    <div style="font-size:14px;color:#86868b;line-height:1.6;margin-bottom:16px;">AI 产品深度思考<br>学习笔记分享<br>职场成长心得</div>
+                    <div style="font-size:13px;color:#ff2d55;">2000+ 粉丝 · 80+ 笔记</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Archive Section -->
+        <section>
+            <div class="archive-section">
+                <h2 class="section-title">往期精选</h2>
+                <div class="archive-grid">
+                    <div class="archive-item">
+                        <div class="archive-date">
+                            <span class="month">03月</span>
+                            <span class="day">17</span>
+                        </div>
+                        <div class="archive-content">
+                            <h4>🚀 AI 产品冷启动指南：从 0 到 1 的实战经验</h4>
+                            <p>分享我设计 AI 产品时如何解决冷启动问题，包括数据收集、模型选择和用户引导的策略...</p>
+                        </div>
+                    </div>
+
+                    <div class="archive-item">
+                        <div class="archive-date">
+                            <span class="month">03月</span>
+                            <span class="day">10</span>
+                        </div>
+                        <div class="archive-content">
+                            <h4>💡 Prompt Engineering 进阶：如何写出完美的提示词</h4>
+                            <p>从基础到高级，详解提示词设计的核心原则和实战技巧，让你的 AI 产品效果提升 10 倍...</p>
+                        </div>
+                    </div>
+
+                    <div class="archive-item">
+                        <div class="archive-date">
+                            <span class="month">03月</span>
+                            <span class="day">03</span>
+                        </div>
+                        <div class="archive-content">
+                            <h4>🎯 Agent 产品设计：构建可信的 AI 系统</h4>
+                            <p>探讨如何设计 Agent 产品，包括信任构建、安全机制、容错处理和用户体验优化...</p>
+                        </div>
+                    </div>
+
+                    <div class="archive-item">
+                        <div class="archive-date">
+                            <span class="month">02月</span>
+                            <span class="day">24</span>
+                        </div>
+                        <div class="archive-content">
+                            <h4>📊 AI 产品指标体系：如何衡量产品成功</h4>
+                            <p>建立完整的 AI 产品指标体系，从用户满意度和模型性能到商业价值和增长指标...</p>
+                        </div>
+                    </div>
+
+                    <div class="archive-item">
+                        <div class="archive-date">
+                            <span class="month">02月</span>
+                            <span class="day">17</span>
+                        </div>
+                        <div class="archive-content">
+                            <h4>🔧 多模态产品实战：从概念到落地的完整指南</h4>
+                            <p>分享我设计多模态 AI 产品的经验，包括技术选型、交互设计和系统架构...</p>
+                        </div>
+                    </div>
+
+                    <div class="archive-item">
+                        <div class="archive-date">
+                            <span class="month">02月</span>
+                            <span class="day">10</span>
+                        </div>
+                        <div class="archive-content">
+                            <h4>💰 AI 产品商业化：如何平衡成本与体验</h4>
+                            <p>探讨 AI 产品的成本结构和商业模式，分享如何在大模型时代实现可持续的商业增长...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" id="backToTop">↑</button>
+
+    <footer><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-bottom:20px;">
+            <a href="mailto:1793564569@qq.com" style="color:#86868b;font-size:13px;text-decoration:none;">✉️ Email</a>
+            <a href="https://www.douyin.com/user/MS4wLjABAAAA67638492100" target="_blank" style="color:#86868b;font-size:13px;text-decoration:none;">🎵 抖音</a>
+            <a href="https://www.xiaohongshu.com/user/profile/247315919" target="_blank" style="color:#86868b;font-size:13px;text-decoration:none;">📕 小红书</a>
+            <a href="https://github.com/magic-shrimp" target="_blank" style="color:#86868b;font-size:13px;text-decoration:none;">⭐ GitHub</a>
+        </div>
+        <p class="footer-text">© 2026 Magic Shrimp. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let subscriberCount = 1247;
+
+        // Handle form submission
+        document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            const btn = this.querySelector('button');
+
+            // Loading state
+            btn.textContent = '订阅中...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Show success
+                document.getElementById('successMessage').classList.add('show');
+                this.reset();
+                btn.textContent = '订阅';
+                btn.disabled = false;
+
+                // Update count
+                subscriberCount++;
+                const countEl = document.querySelector('.subscriber-count');
+                if (countEl) countEl.textContent = subscriberCount.toLocaleString() + '+';
+
+                // Confetti effect
+                launchConfetti();
+            }, 800);
+        });
+
+        function launchConfetti() {
+            const colors = ['#64c8ff','#9664ff','#10b981','#f59e0b','#ef4444'];
+            for (let i = 0; i < 30; i++) {
+                const el = document.createElement('div');
+                el.style.cssText = `position:fixed;width:8px;height:8px;border-radius:50%;background:${colors[i%colors.length]};left:${Math.random()*100}vw;top:-10px;z-index:9999;pointer-events:none;animation:confettiFall ${1+Math.random()*2}s ease forwards;`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3000);
+            }
+        }
+
+        // Add confetti animation
+        const style = document.createElement('style');
+        style.textContent = `@keyframes confettiFall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }`;
+        document.head.appendChild(style);
+
+        // Archive item click handler
+        document.querySelectorAll('.archive-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const title = item.querySelector('h4')?.textContent || '本期内容';
+                const msg = document.createElement('div');
+                msg.style.cssText = 'position:fixed;bottom:24px;right:24px;background:rgba(100,200,255,0.15);border:1px solid rgba(100,200,255,0.4);border-radius:12px;padding:16px 20px;color:#fff;font-size:14px;z-index:9999;backdrop-filter:blur(10px);animation:slideIn 0.3s ease;';
+                msg.innerHTML = `📖 <strong>${title}</strong><br><span style="color:#86868b;font-size:12px">订阅后可在邮箱查看完整内容</span>`;
+                document.body.appendChild(msg);
+                setTimeout(() => msg.remove(), 3000);
+            });
+        });
+
+        const slideStyle = document.createElement('style');
+        slideStyle.textContent = `@keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }`;
+        document.head.appendChild(slideStyle);
+    </script>
+    <script>
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (scrollTop / docHeight * 100) : 0;
+            const bar = document.getElementById('scroll-progress');
+            if (bar) bar.style.width = pct + '%';
+        });
+    </script>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:32px;right:32px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#64c8ff,#9664ff);border:none;color:#000;font-size:20px;cursor:pointer;z-index:999;opacity:0;transform:translateY(20px);transition:all 0.3s;box-shadow:0 4px 20px rgba(100,200,255,0.4);display:flex;align-items:center;justify-content:center;" title="回到顶部">↑</button>
+    <script>
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            if (btn) {
+                if (window.scrollY > 400) { btn.style.opacity='1'; btn.style.transform='translateY(0)'; }
+                else { btn.style.opacity='0'; btn.style.transform='translateY(20px)'; }
+            }
+        });
+    </script>
+    <script>window.addEventListener('load', () => { setTimeout(() => { document.getElementById('pageLoader')?.classList.add('hidden'); }, 300); });</script>
+<script>const btn=document.getElementById("backToTop");window.addEventListener("scroll",()=>{btn.classList.toggle("show",window.scrollY>400);});</script>
+</body>
+</html>
+</html>

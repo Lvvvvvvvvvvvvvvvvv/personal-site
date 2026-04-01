@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题 - Magic Shrimp | FAQ</title>
+    <meta name="description" content="关于 Magic Shrimp 和 AI 产品设计的常见问题解答。">
+    <meta name="keywords" content="AI产品经理, Magic Shrimp, 智能无人机, AI机器人, 大模型, 开源项目, Prompt Engineering">
+    <meta name="author" content="Magic Shrimp">
+    <meta property="og:title" content="常见问题 - Magic Shrimp | FAQ">
+    <meta property="og:description" content="关于 Magic Shrimp 和 AI 产品设计的常见问题解答。">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="常见问题 - Magic Shrimp | FAQ">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000;
+            --white: #fff;
+            --gray-300: #d2d2d7;
+            --gray-400: #86868b;
+            --gray-500: #6e6e73;
+            --gray-600: #424245;
+            --glass-light: rgba(255, 255, 255, 0.1);
+            --glass-medium: rgba(255, 255, 255, 0.15);
+            --glass-dark: rgba(255, 255, 255, 0.08);
+            --transition: all 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+            --transition-fast: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%);
+            color: var(--white);
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(100, 200, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(150, 100, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--glass-dark);
+            backdrop-filter: saturate(180%) blur(30px);
+            -webkit-backdrop-filter: saturate(180%) blur(30px);
+            border-bottom: 1px solid var(--glass-light);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 22px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-logo {
+            font-size: 21px;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #d2d2d7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-back {
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition-fast);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-light);
+            background: var(--glass-dark);
+        }
+
+        .nav-back:hover {
+            color: #64c8ff;
+            border-color: rgba(100, 200, 255, 0.5);
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            padding-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 40vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 22px;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-title {
+            font-size: clamp(36px, 7vw, 56px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 0%, #64c8ff 50%, #9664ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2.5vw, 22px);
+            color: var(--gray-400);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Section */
+        section {
+            padding: 80px 22px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #fff 0%, #64c8ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* FAQ Grid */
+        .faq-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background: var(--glass-medium);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition-fast);
+        }
+
+        .faq-item:hover {
+            background: var(--glass-light);
+            border-color: rgba(100, 200, 255, 0.5);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 30px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            background: rgba(100, 200, 255, 0.05);
+        }
+
+        .faq-question h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-question .icon {
+            font-size: 24px;
+            transition: var(--transition-fast);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 30px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 30px 24px 30px;
+        }
+
+        .faq-item.active .faq-question .icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer p {
+            font-size: 16px;
+            color: var(--gray-300);
+            line-height: 1.8;
+        }
+
+        .faq-answer a {
+            color: #64c8ff;
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .faq-answer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Categories */
+        .faq-categories {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .faq-category {
+            padding: 10px 20px;
+            background: var(--glass-dark);
+            border: 1px solid var(--glass-light);
+            border-radius: 30px;
+            font-size: 14px;
+            color: var(--gray-300);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .faq-category:hover,
+        .faq-category.active {
+            background: linear-gradient(135deg, #64c8ff 0%, #9664ff 100%);
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            background: var(--glass-medium);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-light);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .contact-cta h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+
+        .contact-cta p {
+            font-size: 16px;
+            color: var(--gray-400);
+            margin-bottom: 24px;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #64c8ff 0%, #9664ff 100%);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition-fast);
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(100, 200, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--glass-dark);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-light);
+            padding: 40px 22px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin-top: 40px;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--gray-400);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 22px;
+            }
+
+            .faq-question {
+                padding: 20px;
+            }
+
+            .faq-answer {
+                padding: 0 20px;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 0 20px 20px 20px;
+            }
+
+            .contact-cta {
+                padding: 30px;
+            }
+        }
+    </style>
+    <style>
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, #64c8ff, #9664ff);
+            z-index: 9999; transition: width 0.1s linear;
+            box-shadow: 0 0 8px rgba(100,200,255,0.6);
+        }
+    </style>
+    <style>
+        .page-loader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2f 100%);
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+        .page-loader.hidden { opacity: 0; pointer-events: none; }
+        .loader-spinner {
+            width: 40px; height: 40px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: #64c8ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+<style>
+        :root {
+            --apple-blue: #0071e3;
+            --nav-height: 56px;
+            --card-radius: 20px;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --ease-out: cubic-bezier(0, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-main); background: #000; color: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+        .global-nav {
+            position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height); z-index: 9999;
+            background: rgba(0,0,0,0.8); backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-inner { max-width: 1024px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; }
+        .nav-logo { font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.9); text-decoration: none; }
+        .nav-logo:hover { opacity: 0.7; }
+        .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+        .nav-links li a { display: block; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.72); text-decoration: none; border-radius: 8px; transition: all 0.2s; }
+        .nav-links li a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        .nav-links li a.active { color: #fff; background: rgba(255,255,255,0.1); }
+        
+        .faq-hero { padding: 130px 24px 40px; text-align: center; max-width: 640px; margin: 0 auto; }
+        .faq-hero h1 { font-size: clamp(36px, 7vw, 52px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; }
+        .faq-hero p { font-size: 17px; color: rgba(255,255,255,0.5); }
+        
+        .faq-categories { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0 24px; margin-bottom: 40px; }
+        .cat-btn { padding: 7px 18px; border-radius: 980px; font-size: 13px; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: rgba(255,255,255,0.6); cursor: pointer; transition: all 0.2s; font-family: inherit; }
+        .cat-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        .cat-btn.active { background: var(--apple-blue); color: #fff; border-color: var(--apple-blue); }
+        
+        .faq-section { max-width: 800px; margin: 0 auto; padding: 0 24px 80px; }
+        .faq-grid { display: flex; flex-direction: column; gap: 12px; }
+        
+        .faq-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--card-radius); overflow: hidden; transition: all 0.3s; }
+        .faq-item:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); }
+        .faq-item.hidden { display: none; }
+        
+        .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; cursor: pointer; gap: 16px; }
+        .faq-question h3 { font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+        .faq-question .icon { font-size: 20px; color: rgba(255,255,255,0.4); transition: transform 0.3s; flex-shrink: 0; }
+        .faq-item.open .icon { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease-out); }
+        .faq-item.open .faq-answer { max-height: 600px; }
+        .faq-answer p { padding: 0 24px 20px; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.65); }
+        
+        .contact-cta { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--card-radius); padding: 40px; text-align: center; margin-top: 40px; }
+        .contact-cta h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+        .contact-cta p { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+        .contact-btn { display: inline-block; padding: 12px 28px; background: var(--apple-blue); color: #fff; border-radius: 980px; text-decoration: none; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+        .contact-btn:hover { background: #0077ED; transform: scale(1.03); }
+        
+        footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 28px 24px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 14px; }
+        .footer-links a { color: rgba(255,255,255,0.45); font-size: 12px; text-decoration: none; }
+        .footer-links a:hover { color: rgba(255,255,255,0.8); }
+        .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+        
+        .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.8); font-size: 18px; cursor: pointer; opacity: 0; transition: all 0.3s; z-index: 100; }
+        .back-to-top.show { opacity: 1; }
+        .back-to-top:hover { background: rgba(255,255,255,0.2); }
+        
+        @media (max-width: 768px) { .nav-links li a { padding: 8px 7px; font-size: 12px; } }
+    </style>
+</head>
+<body>
+    <div class="page-loader" id="pageLoader"><div class="loader-spinner"></div></div>
+
+    <div id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="global-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">Magic Shrimp</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="opensource.html">OpenSource</a></li>
+                <li><a href="faq.html" class="active">FAQ</a></li>
+                <li><a href="mailto:1793564569@qq.com">✉️</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-icon">❓</div>
+            <h1 class="hero-title">常见问题</h1>
+            <p class="hero-subtitle">关于 Magic Shrimp 和 AI 产品的一切</p>
+        </section>
+
+        <!-- Search Bar -->
+        <section style="margin-bottom:32px;">
+            <div style="max-width:600px;margin:0 auto;">
+                <input type="text" id="faqSearch" placeholder="🔍 搜索问题关键词..." style="width:100%;padding:16px 20px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:#fff;font-size:15px;outline:none;transition:all 0.3s;" onfocus="this.style.borderColor='rgba(100,200,255,0.5)';this.style.background='rgba(255,255,255,0.08)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)';this.style.background='rgba(255,255,255,0.06)'" oninput="searchFAQ(this.value)">
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section>
+            <!-- Category Filter -->
+            <div class="faq-categories">
+                <span class="faq-category active" data-category="all">全部</span>
+                <span class="faq-category" data-category="about">关于我</span>
+                <span class="faq-category" data-category="ai">AI 产品</span>
+                <span class="faq-category" data-category="cooperation">合作咨询</span>
+                <span class="faq-category" data-category="learning">学习资源</span>
+            </div>
+
+            <div class="faq-grid" id="faqGrid">
+                <!-- About Section -->
+                <div class="faq-item" data-category="about">
+                    <div class="faq-question">
+                        <h3><span>👋</span> Magic Shrimp 是谁？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我是 Magic Shrimp，一个 AI 产品经理。目前专注于 AI 无人机、AI 机器人和多智能体协作系统的产品设计与创新。曾获得国家奖学金、经亨颐奖学金等荣誉，并在多个创新大赛中获奖。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="about">
+                    <div class="faq-question">
+                        <h3><span>🎯</span> 你的专业领域是什么？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我的核心专业领域包括：<br>
+                        • AI 产品设计与战略<br>
+                        • 大模型应用与 Agent 设计<br>
+                        • 用户研究与体验优化<br>
+                        • 多智能体协作系统<br>
+                        • 计算机视觉与机器人技术</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="about">
+                    <div class="faq-question">
+                        <h3><span>🏆</span> 你获得过哪些成就？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>主要成就包括：<br>
+                        • 2次国家奖学金<br>
+                        • 杭师大经亨颐奖学金<br>
+                        • 中国国际大学生创新大赛（2025）银奖<br>
+                        • 多次在 AI 产品设计大赛中获奖</p>
+                    </div>
+                </div>
+
+                <!-- AI Products Section -->
+                <div class="faq-item" data-category="ai">
+                    <div class="faq-question">
+                        <h3><span>🤖</span> 你做的 AI 产品有什么特点？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我的 AI 产品设计理念是：<br>
+                        • <strong>可信</strong> - 确保 AI 行为可预测、可控、透明<br>
+                        • <strong>有用</strong> - 解决真实问题，创造实际价值<br>
+                        • <strong>易用</strong> - 简洁的交互，降低使用门槛<br>
+                        • <strong>智能</strong> - 充分利用 AI 能力，持续学习进化</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="ai">
+                    <div class="faq-question">
+                        <h3><span>🚁</span> 无人机系统是如何工作的？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>智能无人机系统结合了 AI 和机器人技术：<br>
+                        • <strong>环境感知</strong> - 通过计算机视觉理解周围环境<br>
+                        • <strong>路径规划</strong> - AI 算法实时计算最优飞行路径<br>
+                        • <strong>自主导航</strong> - 无需人工干预自主飞行<br>
+                        • <strong>多机协作</strong> - 多架无人机协同完成任务</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="ai">
+                    <div class="faq-question">
+                        <h3><span>💬</span> AI 机器人能做什么？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>AI 机器人平台具备以下能力：<br>
+                        • <strong>多模态对话</strong> - 支持文字、语音、图像多种交互<br>
+                        • <strong>情感理解</strong> - 识别用户情绪，做出恰当回应<br>
+                        • <strong>任务执行</strong> - 帮助你完成各种复杂任务<br>
+                        • <strong>持续学习</strong> - 从交互中不断学习和改进</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="ai">
+                    <div class="faq-question">
+                        <h3><span>✨</span> 什么是多智能体协作系统？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>多智能体协作系统是一种前沿的 AI 技术：<br>
+                        • <strong>多个 AI Agent</strong> - 同时运行多个 AI 智能体<br>
+                        • <strong>分工协作</strong> - 不同 Agent 负责不同任务<br>
+                        • <strong>信息共享</strong> - Agent 之间实时共享信息<br>
+                        • <strong>集体决策</strong> - 综合多个 Agent 的意见做出最优决策</p>
+                    </div>
+                </div>
+
+                <!-- Cooperation Section -->
+                <div class="faq-item" data-category="cooperation">
+                    <div class="faq-question">
+                        <h3><span>🤝</span> 如何与你合作？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>欢迎各种形式的合作：<br>
+                        • <strong>产品咨询</strong> - AI 产品设计、策略规划<br>
+                        • <strong>技术合作</strong> - 联合研发、创新项目<br>
+                        • <strong>学术交流</strong> - 研究合作、论文发表<br>
+                        • <strong>演讲邀请</strong> - 会议演讲、技术分享<br><br>
+                        联系我：📧 1793564569@qq.com | 💬 15068382316</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="cooperation">
+                    <div class="faq-question">
+                        <h3><span>💼</span> 你接受实习/全职机会吗？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>是的，我对以下机会持开放态度：<br>
+                        • <strong>AI 产品经理实习</strong> -  preferably in 无人机、机器人、智能系统领域<br>
+                        • <strong>创新研究员</strong> - AI 产品研究方向<br>
+                        • <strong>创业合作</strong> - 如果你有好的 AI 产品想法<br>
+                        • <strong>远程兼职</strong> - 产品咨询、顾问角色<br><br>
+                        欢迎发邮件详聊！</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="cooperation">
+                    <div class="faq-question">
+                        <h3><span>🎤</span> 你可以来做演讲吗？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我可以提供以下主题的演讲：<br>
+                        • <strong>AI 产品设计</strong> - 从 0 到 1 设计 AI 产品<br>
+                        • <strong>大模型应用</strong> - LLM 在产品中的实践<br>
+                        • <strong>多智能体系统</strong> - Agent 时代的机遇与挑战<br>
+                        • <strong>AI 创业</strong> - 大学生 AI 创业经验分享<br>
+                        • <strong>职业发展</strong> - 从运营到 AI 产品经理</p>
+                    </div>
+                </div>
+
+                <!-- Learning Section -->
+                <div class="faq-item" data-category="learning">
+                    <div class="faq-question">
+                        <h3><span>📚</span> 如何学习 AI 产品经理？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我的建议：<br>
+                        <strong>1. 打好基础</strong><br>
+                        • 学习机器学习、深度学习基础知识<br>
+                        • 了解大模型原理（GPT、Claude 等）<br><br>
+                        <strong>2. 培养产品思维</strong><br>
+                        • 学习用户体验设计<br>
+                        • 练习需求分析和产品规划<br><br>
+                        <strong>3. 实践项目</strong><br>
+                        • 尝试做自己的 AI 产品<br>
+                        • 参与开源项目<br><br>
+                        <strong>4. 关注行业</strong><br>
+                        • 阅读 AI 产品相关资讯<br>
+                        • 关注我的 Blog 获取更多思考</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="learning">
+                    <div class="faq-question">
+                        <h3><span>🛠️</span> 你用什么工具做 AI 产品？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我常用的工具：<br>
+                        • <strong>AI 模型</strong> - GPT-4、Claude、国产大模型等<br>
+                        • <strong>原型设计</strong> - Figma、Sketch<br>
+                        • <strong>数据分析</strong> - Python、SQL、Tableau<br>
+                        • <strong>项目管理</strong> - Notion、Jira<br>
+                        • <strong>开发</strong> - Python、JavaScript、VibeCoding</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="learning">
+                    <div class="faq-question">
+                        <h3><span>📖</span> 推荐一些学习资源吗？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>当然！推荐资源：<br><br>
+                        <strong>网站/博客</strong><br>
+                        • 我的 Blog（持续更新 AI 产品思考）<br>
+                        • Towards Data Science<br>
+                        • AI 产品经理垂直社区<br><br>
+                        <strong>课程</strong><br>
+                        • Coursera AI 产品经理专项课<br>
+                        • fast.ai 深度学习课程<br>
+                        • 吴恩达机器学习<br><br>
+                        <strong>书籍</strong><br>
+                        • 《AI产品经理手册》<br>
+                        • 《设计人工智能》<br>
+                        • 《The Prompt Engineering Guide》</p>
+                    </div>
+                </div>
+
+                <!-- New: AI Product Questions -->
+                <div class="faq-item" data-category="ai">
+                    <div class="faq-question">
+                        <h3><span>🤖</span> 什么是具身智能？为什么重要？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>具身智能（Embodied AI）是指能够感知物理世界、在其中行动的 AI 系统，比如机器人、无人机。<br><br>
+                        <strong>为什么重要？</strong><br>
+                        • 突破了纯软件 AI 的局限，能与物理世界交互<br>
+                        • 是 AGI 的重要路径之一<br>
+                        • 应用场景极广：工业、医疗、家庭服务<br><br>
+                        <strong>我的实践：</strong><br>
+                        我在智能无人机和 AI 机器人方向深耕多年，开源了 AeroPilot 和 RoboBrain 两个项目，欢迎查看！</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="ai">
+                    <div class="faq-question">
+                        <h3><span>💡</span> AI Agent 和普通 AI 有什么区别？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>普通 AI：</strong>接收输入 → 产生输出，一次性的<br><br>
+                        <strong>AI Agent：</strong>能够自主规划、执行多步骤任务、使用工具、与环境交互<br><br>
+                        <strong>核心差异：</strong><br>
+                        • 自主性：Agent 能自己决定下一步做什么<br>
+                        • 工具使用：能调用搜索、代码执行、API 等<br>
+                        • 记忆：能记住上下文和历史<br>
+                        • 多步骤：能完成需要多个步骤的复杂任务<br><br>
+                        我的 AgentKit 框架就是专门为构建多 Agent 协作系统设计的！</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="cooperation">
+                    <div class="faq-question">
+                        <h3><span>💼</span> 你接受哪些类型的合作？</h3>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>我目前开放以下合作：<br><br>
+                        <strong>🎤 演讲/分享</strong><br>
+                        • AI 产品设计主题演讲<br>
+                        • 高校/企业内训<br><br>
+                        <strong>📝 内容合作</strong><br>
+                        • 技术文章联合创作<br>
+                        • Newsletter 赞助<br><br>
+                        <strong>🔧 技术咨询</strong><br>
+                        • AI 产品规划咨询<br>
+                        • 开源项目技术指导<br><br>
+                        <strong>联系方式：</strong>1793564569@qq.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Questions -->
+            <div class="faq-item" data-category="personal">
+                <div class="faq-question">
+                    <h3><span>💚</span> 你是 ENFJ？这个性格有什么特点？</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>是的，我是 ENFJ（主人公型人格）！<br><br>
+                    <strong>ENFJ 的核心特点：</strong><br>
+                    • 热情洋溢，善于激励他人<br>
+                    • 天生的领导者和沟通者<br>
+                    • 注重和谐，擅长建立关系<br>
+                    • 理想主义，追求有意义的目标<br><br>
+                    <strong>在产品工作中的优势：</strong><br>
+                    • 强大的用户共情能力<br>
+                    • 善于协调跨部门合作<br>
+                    • 对团队士气敏感，能及时发现问题<br><br>
+                    <strong>需要注意的：</strong><br>
+                    • 容易过度付出，需要学会设定边界<br>
+                    • 有时太在意他人感受，决策可能不够果断</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="personal">
+                <div class="faq-question">
+                    <h3><span>🎵</span> 你的抖音和小红书主要分享什么？</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>抖音 · 52Hz的旅客</strong><br>
+                    • AI 产品设计实战经验<br>
+                    • 效率工具和方法论推荐<br>
+                    • 行业趋势洞察<br>
+                    • 产品经理职业成长<br><br>
+                    <strong>小红书 · 海绵成成</strong><br>
+                    • AI 产品深度思考<br>
+                    • 学习笔记和读书分享<br>
+                    • 职场成长心得<br>
+                    • 求职面试攻略<br><br>
+                    欢迎关注，一起交流！</p>
+                </div>
+            </div>
+
+            <!-- Contact CTA -->
+            <div class="contact-cta">
+                <h3>还有其他问题？</h3>
+                <p>欢迎通过邮件或微信联系我，我会尽快回复你</p>
+                <a href="mailto:1793564569@qq.com" class="contact-btn">
+                    📧 发送邮件
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" id="backToTop">↑</button>
+
+    <footer><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-bottom:20px;">
+            <a href="mailto:1793564569@qq.com" style="color:#86868b;font-size:13px;text-decoration:none;">✉️ Email</a>
+            <a href="https://www.douyin.com/user/MS4wLjABAAAA67638492100" target="_blank" style="color:#86868b;font-size:13px;text-decoration:none;">🎵 抖音</a>
+            <a href="https://www.xiaohongshu.com/user/profile/247315919" target="_blank" style="color:#86868b;font-size:13px;text-decoration:none;">📕 小红书</a>
+            <a href="https://github.com/magic-shrimp" target="_blank" style="color:#86868b;font-size:13px;text-decoration:none;">⭐ GitHub</a>
+        </div>
+        <p class="footer-text">© 2026 Magic Shrimp. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Category Filter
+        document.querySelectorAll('.faq-category').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.dataset.category;
+                document.querySelectorAll('.faq-category').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('faqSearch').value = '';
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.style.display = (category === 'all' || item.dataset.category === category) ? '' : 'none';
+                });
+            });
+        });
+
+        // Search
+        function searchFAQ(q) {
+            q = q.toLowerCase();
+            document.querySelectorAll('.faq-category').forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-category="all"]').classList.add('active');
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(q) ? '' : 'none';
+            });
+        }
+    </script>
+    <script>
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (scrollTop / docHeight * 100) : 0;
+            const bar = document.getElementById('scroll-progress');
+            if (bar) bar.style.width = pct + '%';
+        });
+    </script>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:32px;right:32px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#64c8ff,#9664ff);border:none;color:#000;font-size:20px;cursor:pointer;z-index:999;opacity:0;transform:translateY(20px);transition:all 0.3s;box-shadow:0 4px 20px rgba(100,200,255,0.4);display:flex;align-items:center;justify-content:center;" title="回到顶部">↑</button>
+    <script>
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            if (btn) {
+                if (window.scrollY > 400) { btn.style.opacity='1'; btn.style.transform='translateY(0)'; }
+                else { btn.style.opacity='0'; btn.style.transform='translateY(20px)'; }
+            }
+        });
+    </script>
+    <script>window.addEventListener('load', () => { setTimeout(() => { document.getElementById('pageLoader')?.classList.add('hidden'); }, 300); });</script>
+<script>const btn=document.getElementById("backToTop");window.addEventListener("scroll",()=>{btn.classList.toggle("show",window.scrollY>400);});</script>
+</body>
+</html>
+</html>
